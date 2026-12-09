@@ -1,19 +1,26 @@
-# Anubhav — Image-to-Speech & Assistive Learning Web App
+# Anubhav
 
-An assistive Django web application built to support visually impaired users, travelers, and students by converting captured images into spoken audio, translated speech, and evaluated arithmetic answers.
+An assistive learning and navigation web application built with Django, EasyOCR, translation, and Google Text-to-Speech (gTTS) to help visually impaired users, travelers, and students interact with text and math in real-world images.
 
-## Features
+## About
 
-- **Visual Assistance Mode (`/visual` → `main`):** Captures an image, extracts text using **EasyOCR**, and converts it into spoken audio via **gTTS** (`music.mp3` playback via `playsound`).
-- **Traveler Translation Mode (`/traveller` → `travel`):** Captures text from an image with **EasyOCR**, translates it into the target language (e.g., Marathi via `translate`), and reads the translated output aloud using **gTTS**.
-- **Student Arithmetic Mode (`/helpstudent` → `student`):** Extracts mathematical expressions from captured images via **EasyOCR**, evaluates the expression, and speaks the computed result (`<expr>=<result>`) using **gTTS**.
-- **Webcam Capture UI:** Browser-based webcam capture (`mini/js/webcam.js`) integrated with Django templates (`mini/templates/mini/`).
+**Anubhav** focuses on accessibility and social impact by turning camera-captured images into spoken audio, translated speech, and computed answers through a unified web interface:
+
+- **For Visually Impaired Users (`/visual`):** Captures an image from the webcam, extracts printed or handwritten text using **EasyOCR**, and reads it aloud using **gTTS** (`music.mp3` via `playsound`).
+- **For Travelers (`/traveller`):** Captures signage or text in an unfamiliar environment, extracts the text with **EasyOCR**, translates it into the target language (e.g., Marathi via `translate`), and speaks the translation aloud with **gTTS**.
+- **For Students (`/helpstudent`):** Captures a mathematical expression from an image via **EasyOCR**, evaluates the arithmetic expression, and speaks the full equation and answer (`<expression>=<result>`) using **gTTS**.
+
+## Sample Visuals
+
+| Home Visual | Sample Capture | Sample Document |
+| :---: | :---: | :---: |
+| ![Anubhav Home Visual](media/third.jpg) | ![Sample Capture](media/second.jpg) | ![Sample Document](media/doc.png) |
 
 ## Tech Stack
 
 - **Backend:** Python, Django (`django_miniproject`, `mini`)
-- **OCR & Vision:** EasyOCR, OpenCV (`cv2`), Matplotlib
-- **Speech & Translation:** gTTS (Google Text-to-Speech), `playsound`, `translate`
+- **OCR & Image Processing:** EasyOCR, OpenCV (`cv2`), Matplotlib
+- **Text-to-Speech & Translation:** gTTS (Google Text-to-Speech), `playsound`, `translate`
 - **Frontend:** HTML, CSS, JavaScript (`mini/js/webcam.js`)
 - **Database:** SQLite (`db.sqlite3`)
 
@@ -27,7 +34,7 @@ An assistive Django web application built to support visually impaired users, tr
 │   ├── miniproject.py    # Standalone OCR + translation + TTS prototype script
 │   ├── js/webcam.js      # Browser webcam capture script
 │   └── templates/mini/   # HTML templates (home, about, help, visuals2, traveller, helpstudent)
-├── media/                # Sample images
+├── media/                # Sample images used in the app and documentation
 └── manage.py             # Django CLI entry point
 ```
 
@@ -44,7 +51,7 @@ An assistive Django web application built to support visually impaired users, tr
    pip install django easyocr opencv-python matplotlib gtts playsound translate
    ```
 
-3. **Run database migrations and start the development server:**
+3. **Run database migrations and start the server:**
    ```bash
    python manage.py migrate
    python manage.py runserver
